@@ -1,0 +1,638 @@
+{
+  "timestamp": "2026-12-29T17:03:37-0800",
+  "config": {
+    "lang": "en",
+    "threads_sweep": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "mode_threads": 4,
+    "warmup": 1,
+    "runs": 5,
+    "stream_chunk_samples": 3200,
+    "noise_snrs_db": [
+      20,
+      10,
+      5
+    ],
+    "noise_seed": 42,
+    "noise_runs": 3
+  },
+  "audio": {
+    "clips": 8,
+    "total_s": 86.345,
+    "files": [
+      {
+        "file": "audio/librispeech_00.wav",
+        "audio_s": 5.855
+      },
+      {
+        "file": "audio/librispeech_01.wav",
+        "audio_s": 4.815
+      },
+      {
+        "file": "audio/librispeech_02.wav",
+        "audio_s": 12.485
+      },
+      {
+        "file": "audio/librispeech_03.wav",
+        "audio_s": 9.9
+      },
+      {
+        "file": "audio/librispeech_04.wav",
+        "audio_s": 29.4
+      },
+      {
+        "file": "audio/librispeech_05.wav",
+        "audio_s": 9.01
+      },
+      {
+        "file": "audio/librispeech_06.wav",
+        "audio_s": 5.64
+      },
+      {
+        "file": "audio/librispeech_07.wav",
+        "audio_s": 9.24
+      }
+    ]
+  },
+  "system": {
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "logical_cores": 8,
+    "ram_total_gb": 15.63,
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "numpy": "2.6.0",
+    "jiwer": "4.0.0",
+    "soundfile": "0.14.0",
+    "tinyasr_version": 10,
+    "library": "tinyasr_src/target/release/libtinyasr.so",
+    "model_files": {
+      "en-ru-uk.tzf": {
+        "uncompressed_bytes": 38257705,
+        "gz_bytes": 33400935
+      },
+      "silero_vad.onnx": {
+        "uncompressed_bytes": 2204103,
+        "gz_bytes": 1936861
+      },
+      "tinypar.tpar": {
+        "uncompressed_bytes": 809036,
+        "gz_bytes": 714826
+      },
+      "tinylid.bin": {
+        "uncompressed_bytes": 4443098,
+        "gz_bytes": 3877996
+      }
+    }
+  },
+  "load": {
+    "asr_vad_load_s": {
+      "mean": 0.19141910938778892,
+      "std": 0.007715607150274855,
+      "min": 0.18614581497968175,
+      "max": 0.20505755397607572,
+      "runs": [
+        0.20505755397607572,
+        0.1881632060103584,
+        0.18943652699817903,
+        0.18614581497968175,
+        0.1882924449746497
+      ]
+    },
+    "para_load_s": {
+      "mean": 0.0032471079903189093,
+      "std": 0.0003300929691448257,
+      "min": 0.0028603879909496754,
+      "max": 0.003662155009806156,
+      "runs": [
+        0.0035062309761997312,
+        0.00305060698883608,
+        0.0031561589858029038,
+        0.003662155009806156,
+        0.0028603879909496754
+      ]
+    },
+    "lid_vad_load_s": {
+      "mean": 0.026353955594822766,
+      "std": 0.000667094227262181,
+      "min": 0.025699863996123895,
+      "max": 0.027309794997563586,
+      "runs": [
+        0.027309794997563586,
+        0.026766372000565752,
+        0.026079005998326465,
+        0.025914740981534123,
+        0.025699863996123895
+      ]
+    },
+    "model_languages": [
+      "en",
+      "ru",
+      "uk"
+    ]
+  },
+  "peak_rss": {
+    "baseline": {
+      "description": "python + numpy only",
+      "returncode": 0,
+      "max_rss_mib": 32.96484375,
+      "self_maxrss_mib": 32.7890625,
+      "worker": {
+        "mode": "baseline"
+      },
+      "source": "/usr/bin/time -v"
+    },
+    "asr": {
+      "description": "ASR+VAD loaded, longest clip transcribed @ 4 threads",
+      "returncode": 0,
+      "max_rss_mib": 127.50390625,
+      "self_maxrss_mib": 127.50390625,
+      "worker": {
+        "mode": "asr",
+        "text": "Lynell's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back before he says, like a shampoo or in a Turkish bath, next man...",
+        "wall_s": 0.48763523300294764,
+        "clip": "audio/librispeech_04.wav",
+        "audio_s": 29.4
+      },
+      "source": "/usr/bin/time -v",
+      "delta_vs_baseline_mib": 94.5390625
+    },
+    "full": {
+      "description": "ASR+VAD+para+LID loaded, longest clip transcribed @ 4 threads",
+      "returncode": 0,
+      "max_rss_mib": 140.94140625,
+      "self_maxrss_mib": 140.94140625,
+      "worker": {
+        "mode": "full",
+        "lid": "en",
+        "text": "Lynell's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back before he says, like a shampoo or in a Turkish bath, next man...",
+        "wall_s": 0.4447433069872204,
+        "clip": "audio/librispeech_04.wav",
+        "audio_s": 29.4
+      },
+      "source": "/usr/bin/time -v",
+      "delta_vs_baseline_mib": 107.9765625
+    }
+  },
+  "thread_scaling": {
+    "1": {
+      "wall_s": {
+        "mean": 3.1688183652004227,
+        "std": 0.0179463924610932,
+        "min": 3.1455012899823487,
+        "max": 3.194370612007333,
+        "runs": [
+          3.194370612007333,
+          3.167848053999478,
+          3.1455012899823487,
+          3.1748921730031725,
+          3.1614796970097814
+        ]
+      },
+      "rtf": 27.248327309709598,
+      "rtf_std": 0.15418508285149607,
+      "clips_per_s": 2.5246003645570303,
+      "ms_per_clip": 396.10229565005284,
+      "identical_to_1_thread": true,
+      "speedup_vs_1": 1.0
+    },
+    "2": {
+      "wall_s": {
+        "mean": 2.1005829951900523,
+        "std": 0.012115877226895083,
+        "min": 2.0874733550008386,
+        "max": 2.1191131550003774,
+        "runs": [
+          2.1044602819893043,
+          2.0874733550008386,
+          2.0933177509868983,
+          2.098550432972843,
+          2.1191131550003774
+        ]
+      },
+      "rtf": 41.10525515902686,
+      "rtf_std": 0.23638000071869478,
+      "clips_per_s": 3.8084665154000223,
+      "ms_per_clip": 262.57287439875654,
+      "identical_to_1_thread": true,
+      "speedup_vs_1": 1.508542329656306
+    },
+    "4": {
+      "wall_s": {
+        "mean": 1.5072738173999825,
+        "std": 0.015895192120543983,
+        "min": 1.4875997950148303,
+        "max": 1.5235142199962866,
+        "runs": [
+          1.4875997950148303,
+          1.5114840129972436,
+          1.4938129739894066,
+          1.5235142199962866,
+          1.5199580850021448
+        ]
+      },
+      "rtf": 57.285543610744476,
+      "rtf_std": 0.6056449648680143,
+      "clips_per_s": 5.30759567879965,
+      "ms_per_clip": 188.4092271749978,
+      "identical_to_1_thread": true,
+      "speedup_vs_1": 2.102350832754842
+    },
+    "8": {
+      "wall_s": {
+        "mean": 1.3371564785891679,
+        "std": 0.04247988285779305,
+        "min": 1.2703374739794526,
+        "max": 1.3767834960017353,
+        "runs": [
+          1.3212531689787284,
+          1.3595885319809895,
+          1.3767834960017353,
+          1.2703374739794526,
+          1.3578197220049333
+        ]
+      },
+      "rtf": 64.5735943268977,
+      "rtf_std": 2.1024591228138,
+      "clips_per_s": 5.982845035788773,
+      "ms_per_clip": 167.14455982364598,
+      "identical_to_1_thread": true,
+      "speedup_vs_1": 2.3698186531944554
+    }
+  },
+  "modes": {
+    "file_beam4": {
+      "wall_s": {
+        "mean": 1.4672418339992874,
+        "std": 0.018552395857979395,
+        "min": 1.447046440007398,
+        "max": 1.488348512997618,
+        "runs": [
+          1.447046440007398,
+          1.4563148239976726,
+          1.4589481400034856,
+          1.488348512997618,
+          1.4855512529902626
+        ]
+      },
+      "rtf": 58.848512903048764,
+      "rtf_std": 0.7422407943821147,
+      "clips_per_s": 5.452407241002839,
+      "ms_per_clip": 183.40522924991092,
+      "wer": 0.09,
+      "cer": 0.034703196347031964,
+      "transcripts": [
+        {
+          "file": "audio/librispeech_00.wav",
+          "reference": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+          "hypothesis": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+          "hypothesis_normalized": "mr quilter is the apostle of the middle classes and we are glad to welcome his gospel"
+        },
+        {
+          "file": "audio/librispeech_01.wav",
+          "reference": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+          "hypothesis": "Nor is Mr. Quilter's manner less interesting than his matter...",
+          "hypothesis_normalized": "nor is mr quilters manner less interesting than his matter"
+        },
+        {
+          "file": "audio/librispeech_02.wav",
+          "reference": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+          "hypothesis": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similes drawn from eating, and its results occur most readily to the mind.",
+          "hypothesis_normalized": "he tells us that at this festive season of the year with christmas and roast beef looming before us similes drawn from eating and its results occur most readily to the mind"
+        },
+        {
+          "file": "audio/librispeech_03.wav",
+          "reference": "HE HAS GRAVE DOUBTS WHETHER SIR FREDERICK LEIGHTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA",
+          "hypothesis": "He has graved doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithica...",
+          "hypothesis_normalized": "he has graved doubts whether sir frederick leightons work is really greek after all and can discover in it but little of rocky ithica"
+        },
+        {
+          "file": "audio/librispeech_04.wav",
+          "reference": "LINNELL'S PICTURES ARE A SORT OF UP GUARDS AND AT EM PAINTINGS AND MASON'S EXQUISITE IDYLLS ARE AS NATIONAL AS A JINGO POEM MISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A SHAMPOOER IN A TURKISH BATH NEXT MAN",
+          "hypothesis": "Lynell's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back before he says, like a shampoo or in a Turkish bath, next man...",
+          "hypothesis_normalized": "lynells pictures are a sort of upguards and atom paintings and masons exquisite idols are as national as a jingo poem mr birkett fosters landscapes smile at one much in the same way that mr carker used to flash his teeth and mr john collier gives his sitter a cheerful slap on the back before he says like a shampoo or in a turkish bath next man"
+        },
+        {
+          "file": "audio/librispeech_05.wav",
+          "reference": "IT IS OBVIOUSLY UNNECESSARY FOR US TO POINT OUT HOW LUMINOUS THESE CRITICISMS ARE HOW DELICATE IN EXPRESSION",
+          "hypothesis": "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate in expression...",
+          "hypothesis_normalized": "it is obviously unnecessary for us to point out how luminous these criticisms are how delicate in expression"
+        },
+        {
+          "file": "audio/librispeech_06.wav",
+          "reference": "ON THE GENERAL PRINCIPLES OF ART MISTER QUILTER WRITES WITH EQUAL LUCIDITY",
+          "hypothesis": "On the general principles of art, Mr. Quilter writes with equal lucidity.",
+          "hypothesis_normalized": "on the general principles of art mr quilter writes with equal lucidity"
+        },
+        {
+          "file": "audio/librispeech_07.wav",
+          "reference": "PAINTING HE TELLS US IS OF A DIFFERENT QUALITY TO MATHEMATICS AND FINISH IN ART IS ADDING MORE FACT",
+          "hypothesis": "Painting, he tells us, is of a different quality to mathematics. And finish in art is adding more factor.",
+          "hypothesis_normalized": "painting he tells us is of a different quality to mathematics and finish in art is adding more factor"
+        }
+      ]
+    },
+    "file_beam1_greedy": {
+      "wall_s": {
+        "mean": 1.142186068202136,
+        "std": 0.0192784897015827,
+        "min": 1.127132386987796,
+        "max": 1.1705040200031362,
+        "runs": [
+          1.1298555429966655,
+          1.1540812980092596,
+          1.1705040200031362,
+          1.127132386987796,
+          1.129357093013823
+        ]
+      },
+      "rtf": 75.59626439491754,
+      "rtf_std": 1.263722725592337,
+      "clips_per_s": 7.00411274722729,
+      "ms_per_clip": 142.773258525267,
+      "wer": 0.11,
+      "cer": 0.04018264840182648,
+      "transcripts": [
+        {
+          "file": "audio/librispeech_00.wav",
+          "reference": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+          "hypothesis": "Mr. Quilter is the apostle of the middle classes, and we're glad to welcome his gospel.",
+          "hypothesis_normalized": "mr quilter is the apostle of the middle classes and were glad to welcome his gospel"
+        },
+        {
+          "file": "audio/librispeech_01.wav",
+          "reference": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+          "hypothesis": "Nor is Mr. Quilter's manner less interesting than his matter...",
+          "hypothesis_normalized": "nor is mr quilters manner less interesting than his matter"
+        },
+        {
+          "file": "audio/librispeech_02.wav",
+          "reference": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+          "hypothesis": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similes drawn from eating and its results occur most readily to the mind.",
+          "hypothesis_normalized": "he tells us that at this festive season of the year with christmas and roast beef looming before us similes drawn from eating and its results occur most readily to the mind"
+        },
+        {
+          "file": "audio/librispeech_03.wav",
+          "reference": "HE HAS GRAVE DOUBTS WHETHER SIR FREDERICK LEIGHTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA",
+          "hypothesis": "He has graved doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithica...",
+          "hypothesis_normalized": "he has graved doubts whether sir frederick leightons work is really greek after all and can discover in it but little of rocky ithica"
+        },
+        {
+          "file": "audio/librispeech_04.wav",
+          "reference": "LINNELL'S PICTURES ARE A SORT OF UP GUARDS AND AT EM PAINTINGS AND MASON'S EXQUISITE IDYLLS ARE AS NATIONAL AS A JINGO POEM MISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A SHAMPOOER IN A TURKISH BATH NEXT MAN",
+          "hypothesis": "Leanell's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Birkt Foster's landscapes smile at one, much in the same way that Mr. Carke used to flash his teeth. And Mr. John Collier gives his citr a cheerful slap on the back before he says, like a shampoo or in a Turkish bath, next man...",
+          "hypothesis_normalized": "leanells pictures are a sort of upguards and atom paintings and masons exquisite idols are as national as a jingo poem mr birkt fosters landscapes smile at one much in the same way that mr carke used to flash his teeth and mr john collier gives his citr a cheerful slap on the back before he says like a shampoo or in a turkish bath next man"
+        },
+        {
+          "file": "audio/librispeech_05.wav",
+          "reference": "IT IS OBVIOUSLY UNNECESSARY FOR US TO POINT OUT HOW LUMINOUS THESE CRITICISMS ARE HOW DELICATE IN EXPRESSION",
+          "hypothesis": "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate in expression...",
+          "hypothesis_normalized": "it is obviously unnecessary for us to point out how luminous these criticisms are how delicate in expression"
+        },
+        {
+          "file": "audio/librispeech_06.wav",
+          "reference": "ON THE GENERAL PRINCIPLES OF ART MISTER QUILTER WRITES WITH EQUAL LUCIDITY",
+          "hypothesis": "On the general principles of art, Mr. Quilter writes with equal lucidity.",
+          "hypothesis_normalized": "on the general principles of art mr quilter writes with equal lucidity"
+        },
+        {
+          "file": "audio/librispeech_07.wav",
+          "reference": "PAINTING HE TELLS US IS OF A DIFFERENT QUALITY TO MATHEMATICS AND FINISH IN ART IS ADDING MORE FACT",
+          "hypothesis": "Painting, he tells us is of a different quality to mathematics. And finish in art is adding more factor.",
+          "hypothesis_normalized": "painting he tells us is of a different quality to mathematics and finish in art is adding more factor"
+        }
+      ]
+    },
+    "stream_beam4_200ms": {
+      "wall_s": {
+        "mean": 20.259053545602363,
+        "std": 0.2682184300018647,
+        "min": 19.91481069600559,
+        "max": 20.562604254024336,
+        "runs": [
+          20.497133441996993,
+          20.182215246983105,
+          20.562604254024336,
+          20.1385040890018,
+          19.91481069600559
+        ]
+      },
+      "rtf": 4.262045105199049,
+      "rtf_std": 0.05645666118484846,
+      "clips_per_s": 0.39488517970458503,
+      "ms_per_clip": 2532.3816932002956,
+      "wer": 0.09,
+      "cer": 0.034703196347031964,
+      "transcripts": [
+        {
+          "file": "audio/librispeech_00.wav",
+          "reference": "MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL",
+          "hypothesis": "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+          "hypothesis_normalized": "mr quilter is the apostle of the middle classes and we are glad to welcome his gospel"
+        },
+        {
+          "file": "audio/librispeech_01.wav",
+          "reference": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER",
+          "hypothesis": "Nor is Mr. Quilter's manner less interesting than his matter...",
+          "hypothesis_normalized": "nor is mr quilters manner less interesting than his matter"
+        },
+        {
+          "file": "audio/librispeech_02.wav",
+          "reference": "HE TELLS US THAT AT THIS FESTIVE SEASON OF THE YEAR WITH CHRISTMAS AND ROAST BEEF LOOMING BEFORE US SIMILES DRAWN FROM EATING AND ITS RESULTS OCCUR MOST READILY TO THE MIND",
+          "hypothesis": "He tells us that at this festive season of the year, with Christmas and roast beef looming before us, similes drawn from eating and its results occur most readily to the mind.",
+          "hypothesis_normalized": "he tells us that at this festive season of the year with christmas and roast beef looming before us similes drawn from eating and its results occur most readily to the mind"
+        },
+        {
+          "file": "audio/librispeech_03.wav",
+          "reference": "HE HAS GRAVE DOUBTS WHETHER SIR FREDERICK LEIGHTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA",
+          "hypothesis": "He has graved doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithica...",
+          "hypothesis_normalized": "he has graved doubts whether sir frederick leightons work is really greek after all and can discover in it but little of rocky ithica"
+        },
+        {
+          "file": "audio/librispeech_04.wav",
+          "reference": "LINNELL'S PICTURES ARE A SORT OF UP GUARDS AND AT EM PAINTINGS AND MASON'S EXQUISITE IDYLLS ARE AS NATIONAL AS A JINGO POEM MISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A SHAMPOOER IN A TURKISH BATH NEXT MAN",
+          "hypothesis": "Lynell's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back. Before he says like a shampoo or in a Turkish bath, next man...",
+          "hypothesis_normalized": "lynells pictures are a sort of upguards and atom paintings and masons exquisite idols are as national as a jingo poem mr birkett fosters landscapes smile at one much in the same way that mr carker used to flash his teeth and mr john collier gives his sitter a cheerful slap on the back before he says like a shampoo or in a turkish bath next man"
+        },
+        {
+          "file": "audio/librispeech_05.wav",
+          "reference": "IT IS OBVIOUSLY UNNECESSARY FOR US TO POINT OUT HOW LUMINOUS THESE CRITICISMS ARE HOW DELICATE IN EXPRESSION",
+          "hypothesis": "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate in expression...",
+          "hypothesis_normalized": "it is obviously unnecessary for us to point out how luminous these criticisms are how delicate in expression"
+        },
+        {
+          "file": "audio/librispeech_06.wav",
+          "reference": "ON THE GENERAL PRINCIPLES OF ART MISTER QUILTER WRITES WITH EQUAL LUCIDITY",
+          "hypothesis": "On the general principles of art, Mr. Quilter writes with equal lucidity.",
+          "hypothesis_normalized": "on the general principles of art mr quilter writes with equal lucidity"
+        },
+        {
+          "file": "audio/librispeech_07.wav",
+          "reference": "PAINTING HE TELLS US IS OF A DIFFERENT QUALITY TO MATHEMATICS AND FINISH IN ART IS ADDING MORE FACT",
+          "hypothesis": "Painting, he tells us, is of a different quality to mathematics. And finish in art is adding more factor.",
+          "hypothesis_normalized": "painting he tells us is of a different quality to mathematics and finish in art is adding more factor"
+        }
+      ]
+    }
+  },
+  "noise": {
+    "20dB": {
+      "snr_db": 20,
+      "wer": 0.095,
+      "cer": 0.0410958904109589,
+      "xrt": 53.24553770613745,
+      "wall_s": {
+        "mean": 1.6216382389926973,
+        "std": 0.03268660537128663,
+        "min": 1.5838972099882085,
+        "max": 1.6408626149932388,
+        "runs": [
+          1.5838972099882085,
+          1.6408626149932388,
+          1.6401548919966444
+        ]
+      },
+      "transcripts": [
+        "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel...",
+        "Nor is Mr. Quilter's manner less interesting than his matter...",
+        "He tells us that at this festive season of the year, with Christmas and rose beef looming before us, similes drawn from eating, and its results occur most readily to the mind.",
+        "He has graved doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of walkie Ithaca...",
+        "Lynell's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Birkt Foster's landscapes smile at one, much in the same way that Mr. Carker used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap on the back before he says, like a shampoo or in a Turkish bath. Next man...",
+        "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate in expression...",
+        "On the general principles of art, Mr. Quilter writes with equal lucidity.",
+        "Painting, he tells us, is of a different quality to mathematics. And finish in art is adding more effect..."
+      ]
+    },
+    "10dB": {
+      "snr_db": 10,
+      "wer": 0.14,
+      "cer": 0.06027397260273973,
+      "xrt": 60.71426820393591,
+      "wall_s": {
+        "mean": 1.4221533513336908,
+        "std": 0.0047866551474687775,
+        "min": 1.4168961210234556,
+        "max": 1.4262595369946212,
+        "runs": [
+          1.4233043959829956,
+          1.4262595369946212,
+          1.4168961210234556
+        ]
+      },
+      "transcripts": [
+        "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+        "Nor is Mr. Kilter's manner less interesting than his matter...",
+        "He tells us that at this festive season of the year with Christmas and rose beef looming before us, similes drawn from eating, and its results occur most readily to the mind.",
+        "He has great doubts whether Sir Frederick Leighton's work is really great after all, and can discover in it but little of wonky Ithaca.",
+        "Lynell's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo poem. Mr. Birkt Foster's landscapes smile at one much in the same way that Mr. Carco used to flash his teeth. And Mr. John Collier gives his citr a tearful slap on the back before he saved like a shampoo and a Turkish faith. Next man...",
+        "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate an expression.",
+        "On the general principles of art, Mr. Guilter writes with equal lucidity.",
+        "Painting, he tells us, is of a different quality to mathematics. And finish in art is adding more effect..."
+      ]
+    },
+    "5dB": {
+      "snr_db": 5,
+      "wer": 0.175,
+      "cer": 0.091324200913242,
+      "xrt": 68.92366436633469,
+      "wall_s": {
+        "mean": 1.2527627599871873,
+        "std": 0.005788212446598337,
+        "min": 1.2470555169857107,
+        "max": 1.258628679002868,
+        "runs": [
+          1.252604083972983,
+          1.2470555169857107,
+          1.258628679002868
+        ]
+      },
+      "transcripts": [
+        "Mr. Quilter is the apostle of the middle classes, and we are glad to welcome his gospel.",
+        "Nor is Mr. Cloker's matter less interesting than his matter...",
+        "He tells us that at this festive season of the year with Christmas servers, beef rooming before us, similaries drawn from eating, and its results occur most readily through the mind.",
+        "He has great doubts whether Sir Frederick Leighton's work is really grouped after all, and can discover in it but little of wonky Ithaca.",
+        "Lunel's pictures are a sort of upguards and atom paintings, and Mason's exquisite idols are as national as a jingo column. Mr. Birkt Foster's landscape, smile at one, much in the same way that Mr. Carco used to flash his teeth. And Mr. John Cardio gives his sitter a tearful slap on the back. Before he says like a shampoo and a purpose bath, the next man...",
+        "It is obviously unnecessary for us to point out how luminous these criticisms are, how delicate an expression.",
+        "On the general principles of art, Mr. Gilter writes with equal lucidity.",
+        "Painting, he tells us, is of a different quality to mathematics. And finish in art is adding more effect..."
+      ]
+    }
+  },
+  "lid": {
+    "candidates": "en,ru,uk",
+    "expected": "en",
+    "accuracy": 1.0,
+    "mean_p": 0.780523031949997,
+    "mean_latency_ms": 127.56046274929153,
+    "repeats_per_clip": 3,
+    "per_clip": [
+      {
+        "file": "audio/librispeech_00.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.7540356516838074,
+        "latency_ms": 50.123587667864435,
+        "correct": true
+      },
+      {
+        "file": "audio/librispeech_01.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.5903984308242798,
+        "latency_ms": 39.62413299207886,
+        "correct": true
+      },
+      {
+        "file": "audio/librispeech_02.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.9134255647659302,
+        "latency_ms": 132.08521967559741,
+        "correct": true
+      },
+      {
+        "file": "audio/librispeech_03.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.8421270251274109,
+        "latency_ms": 99.25771400836918,
+        "correct": true
+      },
+      {
+        "file": "audio/librispeech_04.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.8186038732528687,
+        "latency_ms": 481.3563503363791,
+        "correct": true
+      },
+      {
+        "file": "audio/librispeech_05.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.8526104092597961,
+        "latency_ms": 85.64348767201106,
+        "correct": true
+      },
+      {
+        "file": "audio/librispeech_06.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.6853640079498291,
+        "latency_ms": 46.91404432135945,
+        "correct": true
+      },
+      {
+        "file": "audio/librispeech_07.wav",
+        "rc": 1,
+        "lang": "en",
+        "p": 0.7876192927360535,
+        "latency_ms": 85.47916532067272,
+        "correct": true
+      }
+    ]
+  }
+}

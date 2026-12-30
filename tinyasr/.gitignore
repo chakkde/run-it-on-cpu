@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+tinyasr_src/
+models/
+*.pyc
+drafts/
